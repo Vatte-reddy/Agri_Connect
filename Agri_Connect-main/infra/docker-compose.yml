@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  server:
+    build:
+      context: ../server
+      dockerfile: ../infra/Dockerfile.server
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/agriconnect
+
+  client:
+    build:
+      context: ../client
+      dockerfile: ../infra/Dockerfile.client
+    ports:
+      - "80:80"
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
